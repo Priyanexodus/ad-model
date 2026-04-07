@@ -1,0 +1,113 @@
+<!-- Exercise 6: Cordova Geolocation - Find and Display Current Location -->
+<!-- File: www/index.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <title>My Location</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 28px 24px;
+            width: 100%; max-width: 400px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+        h2 { color: #2e7d32; margin-bottom: 20px; }
+        .info-box {
+            background: #f1f8e9;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .info-box span { font-weight: bold; color: #2e7d32; }
+        button {
+            background: #2e7d32; color: #fff;
+            border: none; border-radius: 8px;
+            padding: 12px 28px; font-size: 16px;
+            cursor: pointer; margin-top: 12px;
+        }
+        button:active { opacity: 0.8; }
+        #status { color: #666; font-size: 14px; margin-top: 10px; }
+        #map-link a { color: #1565c0; font-size: 14px; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>📍 My Location</h2>
+    <p style="color:#555; margin-bottom:16px;">Tap the button to get your current GPS location.</p>
+
+    <button onclick="getLocation()">Get My Location</button>
+
+    <div class="info-box" id="locationInfo">
+        <p>Location not fetched yet.</p>
+    </div>
+
+    <p id="status"></p>
+    <p id="map-link"></p>
+</div>
+
+<script src="cordova.js"></script>
+<script>
+    function getLocation() {
+        const status = document.getElementById('status');
+        status.textContent = 'Fetching location...';
+        document.getElementById('locationInfo').innerHTML = '<p>Please wait...</p>';
+
+        var options = {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        };
+
+        navigator.geolocation.getCurrentPosition(onSuccess, onError, options);
+    }
+
+    function onSuccess(position) {
+        const lat = position.coords.latitude.toFixed(6);
+        const lon = position.coords.longitude.toFixed(6);
+        const acc = position.coords.accuracy.toFixed(1);
+        const alt = position.coords.altitude ? position.coords.altitude.toFixed(1) : 'N/A';
+
+        document.getElementById('locationInfo').innerHTML =
+            '<span>Latitude:</span> ' + lat + '<br>' +
+            '<span>Longitude:</span> ' + lon + '<br>' +
+            '<span>Accuracy:</span> ' + acc + ' meters<br>' +
+            '<span>Altitude:</span> ' + alt + ' m';
+
+        document.getElementById('status').textContent = '✅ Location fetched successfully!';
+        document.getElementById('status').style.color = 'green';
+
+        const mapUrl = 'https://maps.google.com/?q=' + lat + ',' + lon;
+        document.getElementById('map-link').innerHTML =
+            '<a href="' + mapUrl + '" target="_blank">📌 Open in Google Maps</a>';
+    }
+
+    function onError(error) {
+        let msg = '';
+        switch(error.code) {
+            case 1: msg = 'Permission denied. Enable location access.'; break;
+            case 2: msg = 'Position unavailable.'; break;
+            case 3: msg = 'Request timed out.'; break;
+        }
+        document.getElementById('status').textContent = '❌ ' + msg;
+        document.getElementById('status').style.color = 'red';
+    }
+</script>
+</body>
+</html>

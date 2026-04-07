@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: app/src/main/res/layout/activity_main.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello Android!"
+        android:textSize="20sp"
+        android:layout_marginBottom="40dp"/>
+
+    <Button
+        android:id="@+id/btnColor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Change Background Color"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnFont"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Change Font Style"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Change Font Size"/>
+
+</LinearLayout>

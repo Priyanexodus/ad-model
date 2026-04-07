@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: app/src/main/res/layout/activity_main.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Library Management" android:textSize="22sp" android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Add Book -->
+    <EditText android:id="@+id/etTitle" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Book Title"
+        android:layout_marginBottom="6dp"/>
+    <EditText android:id="@+id/etAuthor" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Author"
+        android:layout_marginBottom="6dp"/>
+    <Button android:id="@+id/btnAdd" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Add Book"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Filter buttons -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="8dp">
+        <Button android:id="@+id/btnAll" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="All" android:textSize="12sp"/>
+        <Button android:id="@+id/btnAvailable" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Available" android:textSize="12sp"/>
+        <Button android:id="@+id/btnLent" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Lent" android:textSize="12sp"/>
+        <Button android:id="@+id/btnReserved" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Reserved" android:textSize="12sp"/>
+    </LinearLayout>
+
+    <ListView android:id="@+id/listView" android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</LinearLayout>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: app/src/main/res/layout/activity_main.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Send Email" android:textSize="24sp" android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText android:id="@+id/etTo" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="To (email address)"
+        android:inputType="textEmailAddress" android:layout_marginBottom="8dp"/>
+
+    <EditText android:id="@+id/etSubject" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Subject"
+        android:layout_marginBottom="8dp"/>
+
+    <EditText android:id="@+id/etBody" android:layout_width="match_parent"
+        android:layout_height="120dp" android:hint="Message body"
+        android:gravity="top" android:layout_marginBottom="16dp"/>
+
+    <Button android:id="@+id/btnSend" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Send Email"
+        android:layout_marginBottom="16dp"/>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="#CCCCCC" android:layout_marginBottom="16dp"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Notifications" android:textSize="18sp" android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
+
+    <Button android:id="@+id/btnNotify" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Simulate Incoming Message (Show Notification)"/>
+
+</LinearLayout>
